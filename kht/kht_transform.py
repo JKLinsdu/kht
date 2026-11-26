@@ -28,11 +28,11 @@ class KHTConfig:
     use_permutation: bool = True
     use_blinding: bool = True
     use_sign: bool = True
-    rotation_backend: str = "dense_qr"
+    rotation_backend: str = "ksom"
     hadamard_block_size: int | None = None
     ksom_variant: str = "dhpdhd"
     ksom_block_size: int | None = None
-    nonlinearity: str = "scaled_tanh"
+    nonlinearity: str = "scaled_arctan"
     offset_scale: float = 0.1
     norm_scale: float = 0.05
 
@@ -65,9 +65,9 @@ class _KHTBase:
         self.offset_scale = float(config.get("offset_scale", 0.1))
         self.norm_scale = float(config.get("norm_scale", 0.05))
 
-        self.nonlinearity_name = config.get("nonlinearity", "scaled_tanh")
+        self.nonlinearity_name = config.get("nonlinearity", "scaled_arctan")
 
-        self.rotation_backend = config.get("rotation_backend", "dense_qr")
+        self.rotation_backend = config.get("rotation_backend", "ksom")
         self.hadamard_block_size = config.get("hadamard_block_size", None)
         self.ksom_variant = config.get("ksom_variant", "dhpdhd")
         self.ksom_block_size = config.get("ksom_block_size", None)
@@ -533,10 +533,10 @@ def _config_to_legacy_dict(config: KHTConfig | Mapping[str, Any]) -> Dict[str, A
         "blinding_scale": float(_first_present(config, "blinding_scale", "alpha", default=0.05)),
         "offset_scale": float(_first_present(config, "offset_scale", default=0.1)),
         "norm_scale": float(_first_present(config, "norm_scale", default=0.05)),
-        "rotation_backend": config.get("rotation_backend", "dense_qr"),
+        "rotation_backend": config.get("rotation_backend", "ksom"),
         "hadamard_block_size": config.get("hadamard_block_size", None),
         "ksom_variant": config.get("ksom_variant", "dhpdhd"),
-        "nonlinearity": config.get("nonlinearity", "scaled_tanh"),
+        "nonlinearity": config.get("nonlinearity", "scaled_arctan"),
         "ksom_block_size": config.get("ksom_block_size", None),
         "secret_key": _secret_to_bytes(config["secret_key"]) if "secret_key" in config else None,
     }
